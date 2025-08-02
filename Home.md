@@ -143,11 +143,57 @@ interchange the row and column positions of the modules.
 
 ## Symbol structure
 
+![QR Code structure](https://github.com/oAGoulart/qrcode/blob/master/assets/qrcode-structure.png)
 
+### Finder pattern
 
-## Table 1 — Generator polynomials for Reed-Solomon error correction codewords
+There are three identical Finder Patterns located at the upper left, upper right and lower left corners of the
+symbol respectively. The ratio of module widths in each finder pattern is 1:1:3:1:1.
 
-Table 1 shows the exponents of α from the generator polynomials for error correction codes.
+For Micro QR Code, a single finder pattern is located at the upper left corner of the symbol.
+
+### Separator
+
+A one-module wide separator, constructed of all light modules, is placed between each finder pattern
+and the Encoding Region.
+
+### Timing pattern
+
+The horizontal and vertical timing patterns respectively consist of a one module wide row or column
+of alternating dark and light modules, commencing and ending with a dark module.
+
+In QR Code symbols, the horizontal timing pattern runs across row 6 of the symbol between the
+separators for the upper finder patterns; the vertical timing pattern similarly runs down column 6 of
+the symbol between the separators for the left-hand finder patterns.
+
+In Micro QR Code symbols, the horizontal timing pattern runs across row 0 of the symbol on the right
+side of the separator to the right hand edge of the symbol; the vertical Timing Pattern similarly runs
+down column 0 of the symbol below the separator to the bottom edge of the symbol.
+
+### Alignment patterns
+
+Alignment patterns are present only in QR Code symbols of version 2 or larger. Each alignment pattern’
+may be viewed as three superimposed concentric squares and is constructed of dark 5 x 5 modules,
+light 3 x 3 modules and a single central dark module. The number of alignment patterns depends on:
+the symbol version and they shall be placed in all symbols of Version 2 or larger.
+
+### Encoding region
+
+This region shall contain the symbol characters representing data, those representing error correction
+codewords, the format information and, where appropriate, the version information.
+
+### Quiet zone
+
+This is a region which shall be free of all other markings, surrounding the symbol on all four sides. Its
+nominal reflectance value shall be equal to that of the light modules.
+
+For QR Code symbols its width shall be 4X.
+
+For Micro QR Code symbols its width shall be 2X.
+
+## Table A.1 — Generator polynomials for Reed-Solomon error correction codewords
+
+Table A.1 shows the exponents of α from the generator polynomials for error correction codes.
 Here, α is is the primitive element 2 under GF(2<sup>8</sup>).
 
 |Number of error<br>correction codewords | Generator's exponents of α |
