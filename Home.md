@@ -100,10 +100,50 @@ the meanings defined above.
 QR Code is a matrix symbology with the following characteristics:
 
 **Encodable character set:**
-1. numeric data (digits 0 - 9);
+1. numeric data (digits 0-9);
 2. alphanumeric data (digits 0-9; upper case letters A-Z; nine other characters: space, `$ % * + - . / :`);
 3. byte data (default as ISO/IEC 8859-1; or other sets as otherwise defined);
 4. Kanji characters. Kanji characters in QR Code can be compacted into 13 bits.
+
+**Representation of data:** A dark module is nominally a binary one and a light module is nominally a binary zero.
+
+**Symbol size (not including quiet zone):**
+1. Micro QR Code symbols: 11x11 modules to 17x17 modules (Versions M1 to M4, increasing in
+steps of two modules per side);
+2. QR Code symbols: 21x21 modules to 177x177 modules (Versions 1 to 40, increasing in steps
+of four modules per side).
+
+**Selectable error correction:** Four levels of Reed-Solomon error correction (referred to as L, M, Q and H in increasing order of
+capacity) allowing recovery of: 7%, 15%, 25%, and 30% of the symbol codewords, respectively. For Micro QR Code symbols, error correction
+level H is not available. For Version M1 Micro QR Code symbols, the RS capacity is limited to error detection only.
+
+## Additional features
+
+The use of the following additional features is optional in QR Code:
+
+**Structured append** — This allows files of data to be represented logically and continuously in up to 16 QR Code symbols.
+These may be scanned in any sequence to enable the original data to be correctly reconstructed.
+Structured Append is not available with Micro QR Code symbols.
+
+**Extended Channel Interpretations** — This mechanism enables data using character sets other than the default encodable set (e.g. Arabic,
+Cyrillic, Greek) and other data interpretations (e.g. compacted data using defined compression
+schemes) or other industry-specific requirements to be encoded. Extended Channel Interpretations
+other than the default interpretation are not available in Micro QR Code symbols.
+
+**Reflectance reversal** — Symbols are intended to be read when marked so that the image is either dark on light or light on dark.
+The specifications in this International Standard are based on dark images on
+a light background, therefore in the case of symbols produced with reflectance reversal references
+to dark or light modules should be taken as references to light or dark modules respectively.
+
+**Mirror imaging** — The arrangement of modules defined in this International Standard represents the “normal”
+orientation of the symbol. It is, however, possible to achieve a valid decode of a symbol in which the
+arrangement of the modules has been laterally transposed. When viewed with the finder patterns
+at the top left, top right and bottom left corners of the symbol, the effect of mirror imaging is to
+interchange the row and column positions of the modules.
+
+## Symbol structure
+
+
 
 ## Table 1 — Generator polynomials for Reed-Solomon error correction codewords
 
