@@ -1,4 +1,88 @@
+# QR Code bar code symbology specification
+
 **Work-in-progress**
+
+QR Code, iQR Code SQRC and FrameQR are registered trademarks of DENSO WAVE INCORPORATED in Japan and in other countries.
+
+## Introduction
+
+QR Codes can be distinguished by four closely related — but technically different — specifications:
+1. QR Code Model 1, the original specification described in AIM ITS 97-001;
+2. QR Code Model 2, an enhanced iteration described in the first edition of ISO/IEC 18004;
+3. QR Code (current edition of ISO/IEC 18004) is closely similar to the latter, with added reflectance reversal and alternative character sets.
+4. Micro QR Code is a variant of the above with a reduced number of modules.
+
+**WARNING:** Model 1 QR Code symbols _(1)_ should not be used in open system applications. QR Code _(3)_ is the recommended model for new, open systems application. Model 2 QR Code symbols _(2)_ are fully compatible with reading equipment complying with ISO/IEC 18004.
+
+## Terms and definitions
+
+**character count indicator** — bit sequence which defines the data string length in a mode.
+
+**data masking** — process of XORing the bit pattern in the encoding region with a data mask pattern to provide a symbol
+with more evenly balanced numbers of dark and light modules, and reduced occurrence of patterns
+which would interfere with fast processing of the image.
+
+**data mask pattern reference** — three-bit identifier of the data masking patterns applied to the symbol.
+
+**encoding region** — region of the symbol not occupied by function patterns and available for encoding of data and error
+correction codewords, and for Version and format information.
+
+**exclusive subset** — subset of characters within the character set of a mode which are not shared with the more restricted
+character set of another mode.
+
+**extension pattern** — function pattern in Model 1 symbols, which does not encode data.
+
+**format information** — encoded pattern containing information on symbol characteristics essential to enable the remainder of
+the encoding region to be decoded.
+
+**QR Code** — pertaining to QR Code symbols identified as versions 1 to 40, as distinct from Micro QR Code symbols.
+
+**function pattern** — overhead component of the symbol (finder, separator, timing patterns, and alignment patterns) required
+for location of the symbol or identification of its characteristics to assist in decoding.
+
+**masking** — process of XORing the bit pattern in an area of the symbol with a mask pattern to reduce the occurrence
+of patterns which would interfere with fast processing of the image.
+
+**micro** — pertaining to Micro QR Code symbols identified as versions M1 to M4, as distinct from QR Code symbols.
+
+**mode** — method of representing a defined character set as a bit string.
+
+**mode indicator** — four-bit identifier indicating in which mode the following data sequence is encoded.
+
+**padding bit** — zero bit, not representing data, used to fill empty positions of the final codeword after the terminator in
+a data bit string.
+
+**remainder bit** — zero bit, not representing data, used to fill empty positions of the symbol encoding region after the final
+symbol character, where the area of the encoding region available for symbol characters does not divide
+exactly into 8-bit symbol characters.
+
+**remainder codeword** — pad codeword, placed after the error correction codewords, used to fill empty codeword positions to
+complete the symbol if the total number of data and error correction codewords does not exactly fill its
+nominal capacity.
+
+**segment** — sequence of data encoded according to the rules of one ECI or encoding mode.
+
+**separator** — function pattern of all light modules, one module wide, separating the finder patterns from the rest of
+the symbol.
+
+**symbol number** — three-bit field indicating the symbol version and error correction level applied, used as part of the format
+information in Micro QR Code symbols.
+
+**terminator** — bit pattern of defined number (depending on symbol) of all zero bits used to end the bit string representing
+data.
+
+**timing pattern** — alternating sequence of dark and light modules enabling module coordinates in the symbol to be
+determined.
+
+**version** — size of the symbol represented in terms of its position in the sequence of permissible sizes for Micro
+QR Code symbols from 11 x 11 modules (version M1) to 17 x 17 modules (version M4) or, for QR Code
+symbols, from 21 x 21 modules (version 1) to 177 x 177 (version 40) modules.
+
+_NOTE:_ The error correction level applied to the symbol may be suffixed to the version designation, e.g.
+version 4-L or version M3-Q.
+
+**version information** — encoded pattern in certain QR Code symbols containing information on the symbol version together
+with error correction bits for this data.
 
 ## Table 1 — Generator polynomials for Reed-Solomon error correction codewords
 
