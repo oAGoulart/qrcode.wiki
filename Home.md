@@ -78,11 +78,32 @@ determined.
 QR Code symbols from 11 x 11 modules (version M1) to 17 x 17 modules (version M4) or, for QR Code
 symbols, from 21 x 21 modules (version 1) to 177 x 177 (version 40) modules.
 
-_NOTE:_ The error correction level applied to the symbol may be suffixed to the version designation, e.g.
-version 4-L or version M3-Q.
-
 **version information** — encoded pattern in certain QR Code symbols containing information on the symbol version together
 with error correction bits for this data.
+
+## Conventions
+
+For ease of reference, module positions are defined by their row and column coordinates in the symbol,
+in the form (`i`, `j`) where `i` designates the row (counting from the top downwards) and `j` the column
+(counting from left to right) in which the module is located, with counting commencing at 0. Module (`0`,
+`0`) is therefore located at the upper left corner of the symbol.
+
+For QR Code symbols, symbol versions are referred to in the form Version V-E where V identifies the
+version number (1 to 40) and E indicates the error correction level (L, M, Q, H).
+
+For Micro QR Code symbols, symbol versions are referred to in the form Version MV-E where the letter
+M indicates the Micro QR Code format and V (with a range of 1 to 4) and E (with values L, M and Q) have
+the meanings defined above.
+
+## Symbol description
+
+QR Code is a matrix symbology with the following characteristics:
+
+**Encodable character set:**
+1. numeric data (digits 0 - 9);
+2. alphanumeric data (digits 0-9; upper case letters A-Z; nine other characters: space, `$ % * + - . / :`);
+3. byte data (default as ISO/IEC 8859-1; or other sets as otherwise defined);
+4. Kanji characters. Kanji characters in QR Code can be compacted into 13 bits.
 
 ## Table 1 — Generator polynomials for Reed-Solomon error correction codewords
 
