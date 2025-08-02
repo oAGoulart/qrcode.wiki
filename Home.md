@@ -1,7 +1,5 @@
 # QR Code bar code symbology specification
 
-**Work-in-progress**
-
 QR Code, iQR Code SQRC and FrameQR are registered trademarks of DENSO WAVE INCORPORATED in Japan and in other countries.
 
 ## Introduction
